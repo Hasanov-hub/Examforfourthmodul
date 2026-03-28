@@ -1,0 +1,10 @@
+Thread safe collectionlar
+Oddiy collectionlardan boshlaydigan bo'lsak Vector bu collection deprecated hisoblanadi lekin thread safe hisoblanadi chunki juda sekin sababi methoslari synchronized qilinganligi uchun
+
+Collectionlarni ikki xil usulda yaratishimiz mumkin
+1.Collections classini ichiida synchonizedlist, synchonizedset,synchonizedmap.... orqali
+2.O'zi thread safe bo'lgan collectionlar orqali
+ya'ni  concurrent package ichidagi classlar orqali
+ConcurrentHashmap ,ConcurrentHashlist,LinkedBlockingQueue,LinkedblockingDeque
+
+Set uchun ConcurrentHashmap ni ichidagi newKeyset() methodi orqali yaratiladi.

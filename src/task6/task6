@@ -1,0 +1,14 @@
+Thread pool bu threadlarning hovuzi.
+Biz avval Runnable Callable lar orqali thread yaratardik va har bir ish uchun alohida thread yaratilib ishini bajarib bo'lgandan keyin o'lib ketardi lekin Thread pool orqali bu muommoni oldi olindi va bir nechta thread orqali ko'plab ish bajarish imkoni hosuil bo'ldi.
+Thread pooldagi threadlar ishini bajarib bo'lsa ham yana task berilishini kutib turadi va bu ancha effectivni hisoblanadi.
+Thread pool larni Executors classidagi static methodlar orqali yaratib olamz ya'ni bu class ichida
+Executors.newSingleThreadExecutor()-->bitta thread boladi kichik daturlar uchun ishlatiladi muhimi thread o'lib ketmaydi.
+Executors.newFixedThreadPool(8)--> bunda o'zimiz thread berishimiz kk bo'ladi asosan kompyuterdagi yadrolar sonicha beriladi Runtime.getRuntime().availableProcessors()--> orqali olinadi  va bu threadpool eng ko'p ishlatiladiga threaad pool hisoblanadi
+Executors.newScheduledThreadPool()--> rejalashtirilgan ishlar uchun ishlatiladi masalan budilnik
+ Executors.newCachedThreadPool()-->nechta ish bo'lsa o'shancha thread yaratiladi
+Executors.newWorkStealingPool()--> work stealing algoritmida ishlaydigan  pool hisoblanadi
+bu poollar threadlarni Linked Blocking queue da saqlaydi
+
+
+   Keyinchalik ForkJoinpool qo'shilgan bu work stealing algoritmida ishlaydigan pool bo'lib bir thread avvalroq ishini tugatsa boshqasini ishini steal qilib ishlashi mumkin va bu pool Deque prinsipida ishlaydi- ikkla tarafdan ham malumot olib bo'lishi uchun
+

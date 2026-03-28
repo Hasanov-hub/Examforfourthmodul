@@ -1,0 +1,18 @@
+Completable Future va Future o'rtasidagi farq
+
+
+Completable Future bu class Future dan implement olgan  va bizga to'liq Asynxron dastrulashga erishishimiz uchun yaratilgan class
+ichida buni alohida methodlari bor runasynx()-->natija qaytarmaydigan method,sypplyasynx()-->natija qaytaradigan method,then methodlari,thenapply,thenrun,thenaccept
+Future bo'lsa bu interfeys
+Callable dan qaytgan natija Future bo'lib qaytadi.
+kelajakda qaytadigan natija uchun xotira ajratish desak ham boladi.
+Futureda ham abstract methodlari mavjud --> isdone,iscanceled va hokazo..
+
+Albatta Completable Future avvalgi kamlchiliklarni oldini olish uchun qo'shilgan ya'ni Futureda
+1.Exception handling yo'q
+2.Callback function ishlamaydi ya'ni bir ish tugab avtomatik ikkinchi ish boshlanib ketmaydi.
+3.Completable Future orqali butunlay Asynxron dasturlashga erishishimiz mumkin ya'ni bitta thread ikkinchisini kutib qolmaydi va bir biriga halaqit bermaydi   to'liq parallel ishlar bajariladi.
+4.Agarda biz get() methodidan foydalansak bu threadlarni kutib turishiga sabab bo'ladi  ya'ni biri birini bloklashiga olib keladi shuning uchun Completable Futureda then methodlarini ishlatgan holda biz bu kamchilikni oldini olishimiz mumkin va asynxron dasturlashga erisha olamiz bu orqali.
+
+
+
